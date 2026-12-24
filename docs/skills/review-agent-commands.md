@@ -7,6 +7,8 @@ parameters:
   - command: a shell command or pipeline an AI agent asks to run
   - context: the directory and files it will act on
 returns: approve, change or reject, with a reason
+effects: none
+artifacts: [a written decision with its reason]
 resume: Review AI-agent-generated shell commands for correctness and risk before execution
 keywords: [AI agents, code review, shell, Unix, command line, security, OpenCode]
 ---

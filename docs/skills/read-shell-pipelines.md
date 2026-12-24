@@ -6,6 +6,8 @@ sub-skills:
 parameters:
   - pipeline: a command made of stages joined by `|`
 returns: what each stage takes in, does and passes on
+effects: none
+artifacts: [a written explanation of each stage]
 resume: Read and explain multi-stage Unix shell pipelines
 keywords: [shell, bash, Unix, pipelines, command line]
 ---

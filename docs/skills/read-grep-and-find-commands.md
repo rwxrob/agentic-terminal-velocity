@@ -5,6 +5,8 @@ sub-skills: []
 parameters:
   - command: a command that uses `grep`, `find`, `xargs` or a mix
 returns: what it searches, where, what it matches, and what happens to each match
+effects: none
+artifacts: [a written explanation, and a preview command when the original changes files]
 resume: Read and explain `grep`, `find` and `xargs` commands used to search and act on files
 keywords: [grep, find, xargs, shell, Unix, search, command line]
 ---

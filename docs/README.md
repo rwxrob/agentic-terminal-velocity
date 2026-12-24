@@ -4,8 +4,9 @@
 
 Robert S. Muhlestein ([rwxrob](https://linktr.ee/rwxrob)) · status: starting over
 
-A **skill** is a reusable ability with parameters. A **task** applies skills
-with specific arguments toward a goal. A **project** is a collection of tasks.
+A **skill** is the ability to carry out a procedure, with parameters, effects
+and artifacts. A **task** applies skills with specific arguments toward a goal.
+A **project** is a collection of tasks.
 The earlier drafts are archived in [`_old/`](_old/README.md).
 
 ## Skills

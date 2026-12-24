@@ -24,20 +24,26 @@ still follow the global rule (named for what they hold, no number prefixes).
 Content is organized as three kinds of Markdown file. They map onto
 programming, and the mapping is the design.
 
-- A **skill** is like a function definition. It is a reusable ability, named
-  with a verb phrase, that declares its parameters and what it returns. A
-  skill breaks down into sub-skills the way a function calls smaller
-  functions, and it is done when its sub-skills are done. Skills are what
-  go on a resume and match a job posting.
+- A **skill** is the ability to carry out a **procedure**, as in Pascal: a
+  procedure is called for what it does, not only for what it returns, so it
+  can change things and leave artifacts. A skill is named with a verb phrase
+  and declares its parameters, what it returns (which can be nothing), its
+  effects and its artifacts. It breaks down into sub-skills the way a
+  procedure calls smaller procedures, and it is done when its sub-skills are
+  done. Skills are what go on a resume and match a job posting. The procedure
+  itself is the checklist inside the skill file.
 - A **task** is like a call with arguments. It applies one or more skills
   toward one specific goal, supplies concrete arguments for the skills'
-  parameters, and has success criteria that either pass or fail.
+  parameters, and has success criteria that either pass or fail. Success
+  covers the expected artifacts existing and the unexpected effects not
+  happening.
 - A **project** is a collection of tasks that must all succeed.
 
 Layout, with the order kept in indexes and never in file names:
 
 - `docs/skills/` holds skills, one per file, with front matter (`skill`,
-  `parent`, `sub-skills`, `parameters`, `returns`, `resume`, `keywords`).
+  `parent`, `sub-skills`, `parameters`, `returns`, `effects`, `artifacts`,
+  `resume`, `keywords`). A skill with no side effects sets `effects: none`.
 - `docs/tasks/` holds tasks, with front matter (`task`, `skills`,
   `arguments`, `goal`, `success`).
 - `docs/projects/` holds projects, with front matter (`project`, `tasks`,
