@@ -64,7 +64,8 @@ speed.
 **Hackers:** a hacker is someone who understands how things work under the
 hood. An agent reads the system as text, and so can you. Use the word with
 that meaning, define it early, and keep the costume (Matrix imagery, edgy
-posturing, fear) out.
+posturing, fear) out. The agent is the hacker's best friend: it does the typing
+and explains itself, and you decide what runs.
 
 **Audience:** someone with a Mac or a Windows machine and nothing more, who has
 never seen a terminal and has never used an AI agent. Any age. Start from zero
