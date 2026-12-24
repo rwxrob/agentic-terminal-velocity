@@ -27,6 +27,7 @@ Each skill has a file for each level.
 - [Keep a manual](skills/keep-a-manual/basics.md)
 - [Verify an AI answer](skills/verify-an-answer/basics.md)
 - [Open a terminal](skills/open-a-terminal/basics.md)
+- [Search text in files](skills/search-text-in-files/basics.md)
 - [Review agent commands](skills/review-agent-commands/basics.md)
   - [Read shell pipelines](skills/read-shell-pipelines/basics.md)
     - [Read grep and find commands](skills/read-grep-and-find-commands/basics.md)
