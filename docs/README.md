@@ -4,6 +4,8 @@
 
 Robert S. Muhlestein ([rwxrob](https://linktr.ee/rwxrob)) · status: starting over
 
+AI agents act through the terminal. The people who can read the commands stay in control. This book is about power, not speed.
+
 A **skill** is the ability to carry out a procedure, with parameters, effects
 and artifacts. A **task** applies skills with specific arguments toward a goal.
 A **project** is a collection of tasks.

@@ -54,3 +54,32 @@ Layout, with the order kept in indexes and never in file names:
 Every skill has a checklist the learner can self-check and a rubric a mentor
 can use for sign-off. Write the `resume` line in the wording a job posting
 would use, so a person or an agent can match it.
+
+## Thesis, audience and tone
+
+**Thesis:** AI agents act through the terminal. The people who can read the
+commands stay in control. This book is about power, not speed. Do not sell
+speed.
+
+**Hackers:** a hacker is someone who understands how things work under the
+hood. An agent reads the system as text, and so can you. Use the word with
+that meaning, define it early, and keep the costume (Matrix imagery, edgy
+posturing, fear) out.
+
+**Audience:** someone with a Mac or a Windows machine and nothing more, who has
+never seen a terminal and has never used an AI agent. Any age. Start from zero
+in every module: define each term the first time it appears, never assume a
+tool is installed, and never use "just" or "simply".
+
+**Tone:** direct, calm and competent, like a patient guide. No childish framing,
+no hype and no fear. The reader is not warned about danger, they are given the
+ability to see what is happening. The fun comes from curiosity and small
+puzzles solved, not from silly framing. Humor is fine when it is light and
+does not replace the explanation.
+
+**Safety:** the first lessons use a practice folder and read-only commands.
+Explain what a command does before showing any that changes or deletes files.
+
+**Memory:** make skills stick with repeated tasks (the same skill called with
+new arguments), real agent transcripts and later modules that reuse earlier
+skills. Use a short plain mnemonic only where it helps, with no story around it.
