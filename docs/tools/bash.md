@@ -1,4 +1,4 @@
-# bash
+# `bash`
 
 Bash is a Unix shell: the program that reads the commands you type (or an agent
 sends) and runs them. Almost every command line in an agent transcript is Bash

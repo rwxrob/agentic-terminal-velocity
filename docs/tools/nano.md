@@ -1,4 +1,4 @@
-# nano
+# `nano`
 
 `nano` is a small terminal text editor. It is not modal: typing inserts text,
 and the available commands are listed at the bottom of the screen. It is often

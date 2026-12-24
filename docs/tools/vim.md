@@ -1,4 +1,4 @@
-# vim
+# `vim`
 
 Vim is a modal text editor that runs in the terminal. A person needs it, or an
 editor like it, to read and change what an agent produced, and because many

@@ -1,4 +1,4 @@
-# grep
+# `grep`
 
 `grep` prints the lines of its input that match a pattern. Agents use it to
 search code and logs, and as a filter stage in a pipeline.

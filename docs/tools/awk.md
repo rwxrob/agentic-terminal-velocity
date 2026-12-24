@@ -1,4 +1,4 @@
-# awk
+# `awk`
 
 `awk` is a small language for processing text one line (record) at a time,
 split into fields. Agents use it to pull columns out of output and to do simple

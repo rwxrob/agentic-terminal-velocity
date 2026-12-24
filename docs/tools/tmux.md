@@ -1,4 +1,4 @@
-# tmux
+# `tmux`
 
 `tmux` is a terminal multiplexer. It runs one or more terminal sessions inside a
 single window, keeps them running when you close or lose the window, and lets

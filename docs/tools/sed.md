@@ -1,4 +1,4 @@
-# sed
+# `sed`
 
 `sed` is a stream editor: it reads lines, applies editing commands to each one
 and prints the result. Agents use it for targeted substitutions and for editing
