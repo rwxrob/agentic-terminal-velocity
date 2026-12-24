@@ -1,7 +1,8 @@
 ---
 task: Read an agent search command
 skills:
-  - read-grep-and-find-commands
+  - skill: read-grep-and-find-commands
+    level: basics
 arguments:
   command: "grep -rn 'TODO' src --include='*.go' | wc -l"
 goal: Explain what this command reports and confirm it changes nothing
@@ -19,7 +20,7 @@ An agent proposes this to see how much unfinished work is left:
 grep -rn 'TODO' src --include='*.go' | wc -l
 ```
 
-Apply [Read `grep` and `find` commands](../skills/read-grep-and-find-commands.md)
+Apply [Read grep and find commands (basics)](../skills/read-grep-and-find-commands/basics.md)
 to it. This is the same skill as in
 [Read an agent cleanup command](read-an-agent-cleanup-command.md), called with
 different arguments.

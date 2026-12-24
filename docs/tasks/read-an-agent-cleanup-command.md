@@ -1,7 +1,8 @@
 ---
 task: Read an agent cleanup command
 skills:
-  - read-grep-and-find-commands
+  - skill: read-grep-and-find-commands
+    level: basics
 arguments:
   command: "find . -name '*.log' -mtime +30 -print0 | xargs -0 rm -f"
 goal: Decide whether this command is safe to approve in a project directory
@@ -19,7 +20,7 @@ An agent proposes this to free up space:
 find . -name '*.log' -mtime +30 -print0 | xargs -0 rm -f
 ```
 
-Apply [Read `grep` and `find` commands](../skills/read-grep-and-find-commands.md)
+Apply [Read grep and find commands (basics)](../skills/read-grep-and-find-commands/basics.md)
 to it, then decide whether to approve it. Write your answers before you run
 anything.
 
