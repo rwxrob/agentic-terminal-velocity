@@ -19,41 +19,94 @@ checked: either the learner can do it or they cannot. This applies to titles,
 headings, link text in indexes and the goal line of each module. File names
 still follow the global rule (named for what they hold, no number prefixes).
 
-## Skills, tasks and projects
+## Skills, levels, tasks, projects and roles
 
-Content is organized as three kinds of Markdown file. They map onto
-programming, and the mapping is the design.
+This system borrows from the Boy Scouts merit badge and rank system and from
+the Open Credential Merit System (OCMS, in the `ocms` repo). The learner is in
+charge. They study on their own, decide when they are ready, and ask a mentor to
+validate what they did. A mentor facilitates and never dictates. A requirement
+can often be met more than one way, so the learner has free agency.
+
+Content is organized as kinds of Markdown file. They map onto programming, and
+the mapping is the design.
 
 - A **skill** is the ability to carry out a **procedure**, as in Pascal: a
   procedure is called for what it does, not only for what it returns, so it
   can change things and leave artifacts. A skill is named with a verb phrase
   and declares its parameters, what it returns (which can be nothing), its
-  effects and its artifacts. It breaks down into sub-skills the way a
-  procedure calls smaller procedures, and it is done when its sub-skills are
-  done. Skills are what go on a resume and match a job posting. The procedure
-  itself is the checklist inside the skill file.
-- A **task** is like a call with arguments. It applies one or more skills
+  effects and its artifacts. A skill is like a merit badge.
+- A **level** is one stage of a skill, named `basics`, `essentials`,
+  `proficiency`, `excellence` or `mastery`, as in OCMS. Basics means
+  conversant. Essentials means working knowledge. Proficiency means employable.
+  Excellence and mastery go beyond. Levels are like scout ranks inside one
+  badge. Each level is its own file.
+- A **task** is like a call with arguments. It applies one or more skill levels
   toward one specific goal, supplies concrete arguments for the skills'
   parameters, and has success criteria that either pass or fail. Success
   covers the expected artifacts existing and the unexpected effects not
   happening.
 - A **project** is a collection of tasks that must all succeed.
+- A **role** is a named bundle of skill levels, like a rank or an OCMS
+  credential. It is the headline a learner puts on a resume.
+- The **case** is the one story that ties projects together as rooms. It is the
+  recommended path, never the only one.
 
-Layout, with the order kept in indexes and never in file names:
+A skill breaks down into sub-skills the way a procedure calls smaller
+procedures. A level of a parent skill requires the same level of every one of
+its sub-skills. Skills are what go on a resume and match a job posting.
 
-- `docs/skills/` holds skills, one per file, with front matter (`skill`,
-  `parent`, `sub-skills`, `parameters`, `returns`, `effects`, `artifacts`,
-  `resume`, `keywords`). A skill with no side effects sets `effects: none`.
-- `docs/tasks/` holds tasks, with front matter (`task`, `skills`,
-  `arguments`, `goal`, `success`).
-- `docs/projects/` holds projects, with front matter (`project`, `tasks`,
-  `goal`).
-- `docs/README.md` indexes all three. Streams, videos and courses order the
+### Layout
+
+Order lives in indexes and never in file names. Level names are words, not
+numbers.
+
+- `docs/skills/<skill>/<level>.md` holds one level of one skill.
+- `docs/tasks/` holds tasks, `docs/projects/` holds projects and `docs/roles/`
+  holds roles. Each is one file per item.
+- `docs/case.md` holds the story, one short entry per room. Skills and tasks
+  never carry plot.
+- `docs/README.md` indexes everything. Streams, videos and courses order the
   same files differently by using their own lists.
 
-Every skill has a checklist the learner can self-check and a rubric a mentor
-can use for sign-off. Write the `resume` line in the wording a job posting
-would use, so a person or an agent can match it.
+### Front matter
+
+- Skill level: `skill`, `level`, `prereqs`, `parent`, `sub-skills`,
+  `parameters`, `returns`, `effects`, `artifacts`, `resume`, `keywords`, `time`
+  and `weight`.
+- Task: `task`, `skills` (each with `skill` and `level`), `arguments`, `goal`
+  and `success`.
+- Project: `project`, `tasks`, `goal`.
+- Role: `role`, `skills` (each with `skill` and `level`), `resume`.
+
+`prereqs` is a list of `skill` and `level` pairs from other skills. A higher
+level of a skill implicitly requires the lower levels of the same skill, so
+those are not listed. Prerequisites attach to a skill and level, not to a whole
+skill, so skills may depend on each other without a cycle (Basics of one skill
+unlocks Basics of the next, and so on). `time` is the estimated hours for the
+average learner and `weight` is how much the requirement matters, both as in
+OCMS. A skill with no side effects sets `effects: none`. Write `resume` as one
+line of no more than 50 characters, beginning with a capitalized verb, in sentence
+case, with no ending punctuation, in the wording a job posting would use.
+
+### Body of a skill level
+
+A skill file defines what a learner must be able to do. It never teaches how.
+The learner builds their own manual, in their own words, with an agent as a
+research partner. The body has:
+
+- **Requirements:** a checklist the learner can self-check. A requirement may
+  offer options ("do one of the following"). Any task that meets the
+  requirement counts, and a learner may propose their own task for a mentor to
+  approve.
+- **Bring to your mentor:** the evidence to show (notes, artifacts, keys).
+- **Mentor sign-off:** a short rubric the mentor uses to say pass, needs work
+  or missing.
+
+### Bootstrap
+
+A learner starts with only a browser, so the first levels depend only on
+lower levels of other skills. `chat-with-an-assistant` at basics needs nothing
+and uses a browser. Terminal and agent skills build up from there.
 
 ## Thesis, audience and tone
 
