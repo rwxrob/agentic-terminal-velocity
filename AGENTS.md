@@ -18,3 +18,33 @@ a learner cannot tell what they will be able to do. A verb phrase can be
 checked: either the learner can do it or they cannot. This applies to titles,
 headings, link text in indexes and the goal line of each module. File names
 still follow the global rule (named for what they hold, no number prefixes).
+
+## Skills, tasks and projects
+
+Content is organized as three kinds of Markdown file. They map onto
+programming, and the mapping is the design.
+
+- A **skill** is like a function definition. It is a reusable ability, named
+  with a verb phrase, that declares its parameters and what it returns. A
+  skill breaks down into sub-skills the way a function calls smaller
+  functions, and it is done when its sub-skills are done. Skills are what
+  go on a resume and match a job posting.
+- A **task** is like a call with arguments. It applies one or more skills
+  toward one specific goal, supplies concrete arguments for the skills'
+  parameters, and has success criteria that either pass or fail.
+- A **project** is a collection of tasks that must all succeed.
+
+Layout, with the order kept in indexes and never in file names:
+
+- `docs/skills/` holds skills, one per file, with front matter (`skill`,
+  `parent`, `sub-skills`, `parameters`, `returns`, `resume`, `keywords`).
+- `docs/tasks/` holds tasks, with front matter (`task`, `skills`,
+  `arguments`, `goal`, `success`).
+- `docs/projects/` holds projects, with front matter (`project`, `tasks`,
+  `goal`).
+- `docs/README.md` indexes all three. Streams, videos and courses order the
+  same files differently by using their own lists.
+
+Every skill has a checklist the learner can self-check and a rubric a mentor
+can use for sign-off. Write the `resume` line in the wording a job posting
+would use, so a person or an agent can match it.
