@@ -107,6 +107,52 @@ research partner. The body has:
 - **Mentor sign-off:** a short rubric the mentor uses to say pass, needs work
   or missing.
 
+### Problem-first operation skills
+
+A skill for an operation (a job to get done, such as searching text in files) is
+written like a cookbook recipe and a troubleshooting entry at once. It leads
+with the problem, in the words a person with that problem would use. Its body
+has these sections, in this order, before Requirements, Bring to your mentor
+and Mentor sign-off:
+
+- **Problem:** the situation in plain words, from the person's side.
+- **Before you start (preconditions):** what must be true first.
+- **Done when (postconditions):** what must be true after. A mentor checks these.
+- **Recommended method (solution):** the one best-practice way, as an outline of
+  the tools and the order of the steps, with no explanations. The learner
+  researches each tool and writes the how and why in their own manual. Any
+  method that meets the conditions passes.
+- **Alternatives (other methods):** other methods that meet the conditions, by
+  name only.
+- **Tasks (worked examples):** links to the task files, each a concrete case.
+
+Front matter adds `symptoms`, a list of the ways a person or an agent would
+describe the problem in everyday words, so the skill can be found by what is
+wrong and not only by the operation's name. In a skill, `tools` is a
+non-exhaustive list of candidate tools (what you may need). In a role, `tools`
+is the list of required tools.
+
+### Vocabulary bridges
+
+People look for this kind of content under cookbook and troubleshooting words,
+so use these words in headings, `keywords` and `symptoms` next to our own.
+The same page should be found by any of them.
+
+| Our term | Cookbook word | Troubleshooting word | Software word |
+| --- | --- | --- | --- |
+| Operation skill | Recipe | Resolution guide | Procedure |
+| Problem | Problem | Symptom, issue | Requirement |
+| Before you start | Ingredients, prerequisites | Affected environment, prerequisites | Preconditions |
+| Done when | The finished result | Expected result, verification | Postconditions |
+| Recommended method | Solution, technique | Fix, resolution | Implementation |
+| Alternatives | Variations, see also | Workarounds | Other implementations |
+| Tools (candidates) | Ingredients, equipment | Tools needed | Dependencies |
+| Task | Worked example | Reproduction case | A call with arguments |
+| Explanation the learner writes | Discussion | Cause, root cause | Rationale |
+
+Include `cookbook`, `recipe` or `troubleshooting` among a skill's `keywords`
+when they apply, along with the tool names.
+
 ### Bootstrap
 
 A learner starts with only a browser, so the first levels depend only on
