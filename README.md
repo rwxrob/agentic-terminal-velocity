@@ -4,8 +4,29 @@ _Hackers have always moved at terminal velocity. Now so do AI agents._
 
 Hackers have always harnessed the power and speed of commands typed into a text-based Unix terminal. It's no surprise that AI agents do the same. Complex Unix pipelines are the language of agents. This course shows you why, and how to move at agentic terminal velocity.
 
+Robert S. Muhlestein ([rwxrob](https://linktr.ee/rwxrob)) · status: starting over
+
+The agent is the hacker's best friend.
+
 > [!NOTE]
-> This book is being rewritten from scratch. The previously published site, PDF and EPUB have been removed, and the drafted chapters in `docs/_old/` are only source material for the new version.
+> This is being built from scratch as a trial of the [OCMS](https://github.com/rwxrob/ocms) v2 specification. The previously published site, PDF and EPUB have been removed, and the drafts in `docs/_old/` are only source material.
+
+## Map
+
+The work is staged as directories, each named as its future repo. See
+[AGENTS.md](AGENTS.md) for how they relate.
+
+- [agentic-terminal-user](agentic-terminal-user/README.md): the role, with its
+  projects and tasks
+- [terminal-skills](terminal-skills): the abstract skills the role names
+- [terminal-skills-unix](terminal-skills-unix/README.md): methods and tool pages
+  for a Unix-style terminal
+- [terminal-skills-opencode](terminal-skills-opencode/README.md): methods and the
+  tool page for OpenCode
+- [agentic-terminal-user-opencode](agentic-terminal-user-opencode/README.md): the
+  edition that ties them together
+- [ocms-v2-trial.md](ocms-v2-trial.md): the problems found applying the
+  specification
 
 ## Legal
 

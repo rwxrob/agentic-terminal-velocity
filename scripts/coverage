@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# A prototype of the OCMS v2 coverage checks, for the staged layout in this repo.
+#
+# While the repos are staged as directories, a reference such as
+# `terminal-skills@v0.1.0/open-a-terminal/1` maps to ./terminal-skills/open-a-terminal/1.md
+# and the tag is ignored. Run from anywhere. Prints problems and gaps.
+#
+# Usage: scripts/coverage
+
+set -euo pipefail
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+cd "$root"
+
+ref_re='`[a-z][a-z0-9-]*@v[0-9]+\.[0-9]+\.[0-9]+/[a-z0-9/-]+`'
+problems=0
+
+# Print the references found under a "## Section" heading of a file.
+section_refs() { # file section
+  awk -v s="## $2" '$0 == s {f = 1; next} /^## / {f = 0} f' "$1" |
+    grep -oE "$ref_re" | tr -d '`' || true
+}
+
+# Print every reference in a file.
+all_refs() { grep -oE "$ref_re" "$1" | tr -d '`' || true; }
+
+# Map a reference to its staged file path.
+ref_path() { # repo@tag/path
+  local r=${1%%@*} p=${1#*/}
+  echo "$r/$p.md"
+}
+
+echo "== Unresolved references"
+while IFS= read -r -d '' f; do
+  for ref in $(all_refs "$f"); do
+    if [[ ! -f $(ref_path "$ref") ]]; then
+      echo "$f: $ref"
+      problems=$((problems + 1))
+    fi
+  done
+done < <(find . -path ./docs -prune -o -path ./.git -prune -o -name '*.md' -print0)
+
+echo
+echo "== Role skill levels (agentic-terminal-user)"
+role_pairs=$(for f in agentic-terminal-user/{newcomer,beginner,pro,master}.md; do
+  if [[ -f $f ]]; then section_refs "$f" Skills; fi
+done | sort -u)
+echo "$role_pairs"
+
+echo
+echo "== Gaps: named by the role, covered by no methods repo of the edition"
+methods_pairs=$(for f in terminal-skills-unix/README.md terminal-skills-opencode/README.md; do
+  section_refs "$f" Skills
+done | sort -u)
+comm -23 <(echo "$role_pairs") <(echo "$methods_pairs")
+
+echo
+echo "== Gaps: named by the role, exercised by no task"
+task_pairs=$(for f in agentic-terminal-user/projects/*/*.md; do
+  section_refs "$f" Skills
+done | sort -u)
+comm -23 <(echo "$role_pairs") <(echo "$task_pairs")
+
+echo
+echo "== Skills with no level 1 file or with no resume line"
+for d in terminal-skills/*/; do
+  f="${d}1.md"
+  if [[ ! -f $f ]]; then
+    echo "$d: no level 1"
+    continue
+  fi
+  line=$(sed -n '3p' "$f")
+  if [[ -z $line || ${#line} -gt 50 ]]; then
+    echo "$f: resume line missing or over 50 characters"
+    problems=$((problems + 1))
+  fi
+done
+
+echo
+echo "== Skills that name a tool (slug check)"
+for d in terminal-skills/*/; do
+  name=$(basename "$d")
+  if [[ $name =~ (grep|sed|awk|vim|nvim|neovim|nano|tmux|bash|zsh|opencode|git|docker) ]]; then
+    echo "$name"
+    problems=$((problems + 1))
+  fi
+done
+
+echo
+echo "problems: $problems"
+[[ $problems -eq 0 ]]

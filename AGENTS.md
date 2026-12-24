@@ -2,162 +2,57 @@
 
 These apply to this repo, on top of the global rules.
 
-## Name skills like a job posting
+## This repo trials OCMS v2
 
-Name every skill, module and learning objective for a human the way a job
-posting lists it: a short verb phrase that starts with a plain base-form verb
-and names something a person can do and show.
+This repo follows the OCMS v2 specification, which lives in the `ocms` repo at
+`spec/v2.md` (reasons in `spec/v2-plan.md`). Read it first. It is the source of
+truth, so its rules are not repeated here. The spec is not yet approved, and
+this repo applies it to find problems before it is.
 
-- Write `Read shell pipelines`, not `Reading shell pipelines`.
-- Write `Review agent commands before approving them`, not `Command review` or
-  `Understanding approvals`.
-- Write `Prompt for readable pipelines`, not `Prompt engineering`.
+The spec says a repo has exactly one kind. While the work is staged in one repo,
+each kind is a top-level directory named exactly as its future repo:
 
-Gerunds (`-ing` forms) and bare topic nouns describe a subject, not a skill, so
-a learner cannot tell what they will be able to do. A verb phrase can be
-checked: either the learner can do it or they cannot. This applies to titles,
-headings, link text in indexes and the goal line of each module. File names
-still follow the global rule (named for what they hold, no number prefixes).
+| Directory | Kind | Holds |
+| --- | --- | --- |
+| `terminal-skills` | skills | Abstract skills and their levels, with no tools or methods |
+| `terminal-skills-unix` | methods | Methods and tool pages for a Unix-style terminal |
+| `terminal-skills-opencode` | methods | Methods and the tool page for OpenCode |
+| `agentic-terminal-user` | role | The role, its levels, abilities, projects, tasks and case |
+| `agentic-terminal-user-opencode` | edition | The role at a tag plus the methods repos chosen |
 
-## Skills, levels, tasks, projects and roles
+`docs/_old` holds the archived drafts and is only source material.
 
-This system borrows from the Boy Scouts merit badge and rank system and from
-the Open Credential Merit System (OCMS, in the `ocms` repo). The learner is in
-charge. They study on their own, decide when they are ready, and ask a mentor to
-validate what they did. A mentor facilitates and never dictates. A requirement
-can often be met more than one way, so the learner has free agency.
+### Staging rules
 
-Content is organized as kinds of Markdown file. They map onto programming, and
-the mapping is the design.
+- A reference is written `repo@tag/path`, with no `.md`, as the spec says. While
+  staged, it maps to `./repo/path.md` and the tag is ignored. Every reference
+  pins `v0.1.0`, the intended first tag.
+- A link between two files in the same directory tree is an ordinary Markdown
+  link. Never link from one staged repo to another, because they will be
+  separate repos.
+- Run `scripts/coverage` before every commit. It checks that every reference
+  resolves, and it reports gaps (role skills no methods repo covers or no task
+  exercises). It exits nonzero on a problem.
+- `ocms-v2-trial.md` records the problems found. Add to it as they come up.
+- When the spec is approved, each directory becomes its own repo, tagged
+  `v0.1.0`, and this one keeps the edition.
 
-- A **skill** is the ability to carry out a **procedure**, as in Pascal: a
-  procedure is called for what it does, not only for what it returns, so it
-  can change things and leave artifacts. A skill is named with a verb phrase
-  and declares its parameters, what it returns (which can be nothing), its
-  effects and its artifacts. A skill is like a merit badge.
-- A **level** is one stage of a skill, named `basics`, `essentials`,
-  `proficiency`, `excellence` or `mastery`, as in OCMS. Basics means
-  conversant. Essentials means working knowledge. Proficiency means employable.
-  Excellence and mastery go beyond. Levels are like scout ranks inside one
-  badge. Each level is its own file.
-- A **task** is like a call with arguments. It applies one or more skill levels
-  toward one specific goal, supplies concrete arguments for the skills'
-  parameters, and has success criteria that either pass or fail. Success
-  covers the expected artifacts existing and the unexpected effects not
-  happening.
-- A **project** is a collection of tasks that must all succeed.
-- A **role** is a named bundle of skill levels, like a rank or an OCMS
-  credential. It is the headline a learner puts on a resume.
-- The **case** is the one story that ties projects together as rooms. It is the
-  recommended path, never the only one.
+### Rules that apply here
 
-A skill breaks down into sub-skills the way a procedure calls smaller
-procedures. A level of a parent skill requires the same level of every one of
-its sub-skills. Skills are what go on a resume and match a job posting.
-
-### Layout
-
-Order lives in indexes and never in file names. Level names are words, not
-numbers.
-
-- `docs/skills/<skill>/<level>.md` holds one level of one skill.
-- `docs/tasks/` holds tasks, `docs/projects/` holds projects and `docs/roles/`
-  holds roles. Each is one file per item.
-- `docs/tools/` holds one reference page per tool a learner uses, such as
-  OpenCode. A tool page describes what the tool shows and does, summarized from
-  its official documentation with the source linked. It never teaches a skill,
-  and skills link to it for facts.
-- `docs/case.md` holds the story, one short entry per room. Skills and tasks
-  never carry plot.
-- `docs/README.md` indexes everything. Streams, videos and courses order the
-  same files differently by using their own lists.
-
-### Front matter
-
-- Skill level: `skill`, `level`, `prereqs`, `parent`, `sub-skills`,
-  `parameters`, `returns`, `effects`, `artifacts`, `resume`, `keywords`, `time`
-  and `weight`.
-- Task: `task`, `skills` (each with `skill` and `level`), `arguments`, `goal`
-  and `success`.
-- Project: `project`, `tasks`, `goal`.
-- Role: `role`, `skills` (each with `skill` and `level`), `tools` (the IDs of
-  the pages in `docs/tools/` the role requires), `resume`.
-
-`prereqs` is a list of `skill` and `level` pairs from other skills. A higher
-level of a skill implicitly requires the lower levels of the same skill, so
-those are not listed. Prerequisites attach to a skill and level, not to a whole
-skill, so skills may depend on each other without a cycle (Basics of one skill
-unlocks Basics of the next, and so on). `time` is the estimated hours for the
-average learner and `weight` is how much the requirement matters, both as in
-OCMS. A skill with no side effects sets `effects: none`. Write `resume` as one
-line of no more than 50 characters, beginning with a capitalized verb, in sentence
-case, with no ending punctuation, in the wording a job posting would use.
-
-### Body of a skill level
-
-A skill file defines what a learner must be able to do. It never teaches how.
-The learner builds their own manual, in their own words, with an agent as a
-research partner. The body has:
-
-- **Requirements:** a checklist the learner can self-check. A requirement may
-  offer options ("do one of the following"). Any task that meets the
-  requirement counts, and a learner may propose their own task for a mentor to
-  approve.
-- **Bring to your mentor:** the evidence to show (notes, artifacts, keys).
-- **Mentor sign-off:** a short rubric the mentor uses to say pass, needs work
-  or missing.
-
-### Problem-first operation skills
-
-A skill for an operation (a job to get done, such as searching text in files) is
-written like a cookbook recipe and a troubleshooting entry at once. It leads
-with the problem, in the words a person with that problem would use. Its body
-has these sections, in this order, before Requirements, Bring to your mentor
-and Mentor sign-off:
-
-- **Problem:** the situation in plain words, from the person's side.
-- **Before you start (preconditions):** what must be true first.
-- **Done when (postconditions):** what must be true after. A mentor checks these.
-- **Recommended method (solution):** the one best-practice way, as an outline of
-  the tools and the order of the steps, with no explanations. The learner
-  researches each tool and writes the how and why in their own manual. Any
-  method that meets the conditions passes.
-- **Alternatives (other methods):** other methods that meet the conditions, by
-  name only.
-- **Tasks (worked examples):** links to the task files, each a concrete case.
-
-Front matter adds `symptoms`, a list of the ways a person or an agent would
-describe the problem in everyday words, so the skill can be found by what is
-wrong and not only by the operation's name. In a skill, `tools` is a
-non-exhaustive list of candidate tools (what you may need). In a role, `tools`
-is the list of required tools.
-
-### Vocabulary bridges
-
-People look for this kind of content under cookbook and troubleshooting words,
-so use these words in headings, `keywords` and `symptoms` next to our own.
-The same page should be found by any of them.
-
-| Our term | Cookbook word | Troubleshooting word | Software word |
-| --- | --- | --- | --- |
-| Operation skill | Recipe | Resolution guide | Procedure |
-| Problem | Problem | Symptom, issue | Requirement |
-| Before you start | Ingredients, prerequisites | Affected environment, prerequisites | Preconditions |
-| Done when | The finished result | Expected result, verification | Postconditions |
-| Recommended method | Solution, technique | Fix, resolution | Implementation |
-| Alternatives | Variations, see also | Workarounds | Other implementations |
-| Tools (candidates) | Ingredients, equipment | Tools needed | Dependencies |
-| Task | Worked example | Reproduction case | A call with arguments |
-| Explanation the learner writes | Discussion | Cause, root cause | Rationale |
-
-Include `cookbook`, `recipe` or `troubleshooting` among a skill's `keywords`
-when they apply, along with the tool names.
-
-### Bootstrap
-
-A learner starts with only a browser, so the first levels depend only on
-lower levels of other skills. `chat-with-an-assistant` at basics needs nothing
-and uses a browser. Terminal and agent skills build up from there.
+- Skills are verb-phrase slugs that never name a tool, a method or a technique,
+  and they never teach. Anything about a tool or a way of doing it goes in a
+  methods repo.
+- There is no front matter and no YAML. There is no `time` and no `weight`.
+- A claim is made for a whole role and never for a skill. Do not write mentor
+  rubrics or sign-off lists in skills.
+- A role links only to skills. It may state abilities, projects and a case.
+- Projects and tasks state goals, arguments and success criteria and never
+  methods.
+- A methods file has the same path as the skill level it fulfills. A method may
+  carry a `Symptoms` section, written in everyday words, so a learner can find
+  it by what is wrong.
+- Never put slashes in branch names or number prefixes on file names, per the
+  global rules. Skill level files are the spec's own `1.md` to `4.md`.
 
 ## Thesis, audience and tone
 
