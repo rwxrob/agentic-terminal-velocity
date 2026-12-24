@@ -63,6 +63,10 @@ numbers.
 - `docs/skills/<skill>/<level>.md` holds one level of one skill.
 - `docs/tasks/` holds tasks, `docs/projects/` holds projects and `docs/roles/`
   holds roles. Each is one file per item.
+- `docs/tools/` holds one reference page per tool a learner uses, such as
+  OpenCode. A tool page describes what the tool shows and does, summarized from
+  its official documentation with the source linked. It never teaches a skill,
+  and skills link to it for facts.
 - `docs/case.md` holds the story, one short entry per room. Skills and tasks
   never carry plot.
 - `docs/README.md` indexes everything. Streams, videos and courses order the

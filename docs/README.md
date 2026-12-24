@@ -31,6 +31,10 @@ Each skill has a file for each level.
   - [Read shell pipelines](skills/read-shell-pipelines/basics.md)
     - [Read grep and find commands](skills/read-grep-and-find-commands/basics.md)
 
+## Tools
+
+- [OpenCode](tools/opencode.md)
+
 ## Tasks
 
 - [Check an assistant's answer](tasks/check-an-assistant-answer.md)
