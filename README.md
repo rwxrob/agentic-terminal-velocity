@@ -1,8 +1,11 @@
-# Terminal Velocity
+# Agentic Terminal Velocity
 
-_🚀 Boost your coding, hacking, and learning with the fastest human-computer interface_
+_Learn the Unix pipelines your AI writes, and how to ask for ones you can read._
 
-<https://rwxrob.github.io/terminal-velocity>
+<https://rwxrob.github.io/agentic-terminal-velocity>
+
+> [!NOTE]
+> This book is being rewritten from scratch. The previously published site, PDF and EPUB have been removed, and the drafted chapters in `docs/_old/` are only source material for the new version.
 
 ## Legal
 
