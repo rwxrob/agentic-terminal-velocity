@@ -34,6 +34,14 @@ Each skill has a file for each level.
 ## Tools
 
 - [OpenCode](tools/opencode.md)
+- [bash](tools/bash.md)
+- [grep](tools/grep.md)
+- [sed](tools/sed.md)
+- [awk](tools/awk.md)
+- [tmux](tools/tmux.md)
+- [vim](tools/vim.md)
+- [Neovim](tools/neovim.md)
+- [nano](tools/nano.md)
 
 ## Tasks
 

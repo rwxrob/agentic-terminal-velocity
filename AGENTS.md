@@ -80,7 +80,8 @@ numbers.
 - Task: `task`, `skills` (each with `skill` and `level`), `arguments`, `goal`
   and `success`.
 - Project: `project`, `tasks`, `goal`.
-- Role: `role`, `skills` (each with `skill` and `level`), `resume`.
+- Role: `role`, `skills` (each with `skill` and `level`), `tools` (the IDs of
+  the pages in `docs/tools/` the role requires), `resume`.
 
 `prereqs` is a list of `skill` and `level` pairs from other skills. A higher
 level of a skill implicitly requires the lower levels of the same skill, so
