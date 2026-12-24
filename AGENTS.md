@@ -111,9 +111,10 @@ and uses a browser. Terminal and agent skills build up from there.
 ## Thesis, audience and tone
 
 **Thesis:** hackers have always harnessed the power and speed of commands typed
-into a text-based Unix terminal, and AI agents do the same. The terminal is how
-agents work, so a person fluent in it moves at agentic terminal velocity and
-can read what an agent runs, which keeps them in control. Lead with the
+into a text-based Unix terminal, and AI agents do the same. Complex Unix
+pipelines are the language of agents. The terminal is how agents work, so a
+person fluent in it moves at agentic terminal velocity and can read what an
+agent runs, which keeps them in control. Lead with the
 learner's own speed, then reveal that this is why agents are fast, then show
 that reading the commands is the power. Show speed, don't claim it: let the
 learner do a real task and see the difference.
