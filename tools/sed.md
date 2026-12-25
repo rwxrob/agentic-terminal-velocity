@@ -4,6 +4,12 @@
 and prints the result. Agents use it for targeted substitutions and for editing
 files in place.
 
+## In a nutshell
+
+- **Use it to:** edit a stream of text, most often by substituting one pattern for another.
+- **Changes things:** Not unless you use `-i`, which rewrites the file. Otherwise it prints the result.
+- **Differs on macOS and Linux:** `-i` needs an argument on macOS, so a Linux command with `-i` can fail there.
+
 ## What you see in an agent session
 
 - `sed 's/old/new/g' file` to substitute text and print the result

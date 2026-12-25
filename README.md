@@ -20,6 +20,11 @@ The agent is the hacker's best friend.
 - [Workshop](workshop/README.md): make a tool. Put commands together into a new
   one.
 
+There are two tracks through them: a project that drives the learning (building
+a honeypot and inviting friends to practice on it, not yet written) and the
+[Unix/Linux terminal tour](tour/README.md), a front-to-back read of every
+command.
+
 The [catalog](catalog.md) lists every command and where it appears.
 
 ## Legal

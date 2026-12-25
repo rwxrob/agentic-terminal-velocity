@@ -9,6 +9,12 @@ It is a summary of the OpenCode V2 documentation (<https://opencode.ai/docs/>),
 which is the source of truth and changes often. Check the documentation before
 relying on a detail, and do not use V1 behavior.
 
+## In a nutshell
+
+- **Use it to:** work with an AI agent in the terminal that can run commands and edit files.
+- **Changes things:** Yes, whatever it is allowed to run or edit. By default most actions are allowed without asking, so the permission rules decide what you are asked about.
+- **Differs on macOS and Linux:** Little. Permissions and the shell it uses are configured per machine.
+
 ## What OpenCode shows while it works
 
 OpenCode runs as a terminal interface (the TUI) connected to a background

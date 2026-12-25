@@ -24,6 +24,29 @@ There are three kinds of content, each a directory:
 catalog before any other page mentions it. `docs/_old` holds archived drafts,
 including the earlier skills, roles and tasks, and is only source material.
 
+The essence of the course is moving at terminal velocity with agents.
+
+### Two tracks
+
+There are two ways through the same pages:
+
+- **The honeypot project** (working title: Build a Honeypot) drives learning. The
+  learner builds and defends a honeypot, invites friends to practice attacks on
+  it, and learns systems administration, monitoring and response along the way.
+  Each stage names the catalog entries it uses. The stages are not drafted yet.
+  Before anything else, the project states its safety rules: authorization and
+  consent of every player (a parent's agreement for minors), containment in an
+  isolated virtual machine or network with no real data or reused passwords,
+  exposure to invited friends only, a written scope and a notice that activity is
+  logged. Never write exploit instructions. Describe what a learner practices.
+- **The Unix/Linux terminal tour** (`tour/`) is a front-to-back read of every
+  command in the catalog, grouped by category, for awareness: what it is for,
+  whether it changes anything and where to look. It does not teach every option.
+
+One page per tool serves both tracks. The "In a nutshell" section at the top of
+a tool page is what the tour reads: what to use it for, whether it changes
+things and how macOS and Linux differ. The deeper sections serve the project.
+
 ### Tool pages
 
 One page per tool or app, in the style of a command reference. A **tool** is a

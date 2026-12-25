@@ -5,6 +5,12 @@ of its commands, and it is configured in Lua. It serves the same role as Vim for
 this learning system: reading and changing what an agent produced, and acting as
 the editor other programs open through `$EDITOR` and `$VISUAL`.
 
+## In a nutshell
+
+- **Use it to:** edit text like Vim, with a configuration written in Lua.
+- **Changes things:** Yes, the files you save.
+- **Differs on macOS and Linux:** Little. Its configuration lives in `~/.config/nvim`.
+
 ## What you see in an agent session
 
 - `nvim file`, or `EDITOR=nvim` in an environment or a dotfile
