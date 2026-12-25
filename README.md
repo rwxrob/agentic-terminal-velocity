@@ -4,8 +4,23 @@ _Hackers have always moved at terminal velocity. Now so do AI agents._
 
 Hackers have always harnessed the power and speed of commands typed into a text-based Unix terminal. It's no surprise that AI agents do the same. Complex Unix pipelines are the language of agents. This course shows you why, and how to move at agentic terminal velocity.
 
+Robert S. Muhlestein ([rwxrob](https://linktr.ee/rwxrob)) · status: starting over
+
+The agent is the hacker's best friend.
+
 > [!NOTE]
-> This book is being rewritten from scratch. The previously published site, PDF and EPUB have been removed, and the drafted chapters in `docs/_old/` are only source material for the new version.
+> This is being built from scratch. The previously published site, PDF and EPUB have been removed, and the drafts in `docs/_old/` are only source material.
+
+## Three ways in
+
+- [Tools](tools/README.md): understand a tool. What it is, what it does and what
+  an agent does with it.
+- [Problems](problems/README.md): address a problem. Start from what you want
+  done, and find the tools that do it and which to pick.
+- [Workshop](workshop/README.md): make a tool. Put commands together into a new
+  one.
+
+The [catalog](catalog.md) lists every command and where it appears.
 
 ## Legal
 

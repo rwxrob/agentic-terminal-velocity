@@ -2,7 +2,7 @@
 
 Bash is a Unix shell: the program that reads the commands you type (or an agent
 sends) and runs them. Almost every command line in an agent transcript is Bash
-syntax, so reading Bash is the base skill for reading everything else.
+syntax, so reading Bash is the base for reading everything else.
 
 ## What you see in an agent session
 
