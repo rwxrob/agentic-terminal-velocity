@@ -1,8 +1,16 @@
-# Unix/Linux terminal tour
+# Linux terminal tour
 
 A front-to-back read of the commands, for awareness. After the tour you know what
 exists, what each command is for, whether it changes anything and where to look
 when you need the details. It does not teach every option.
+
+## Linux, Unix and your computer
+
+The tour says Linux because that is the system most people mean. Linux is one of
+the Unix family, an operating system built on the ideas and commands of Unix, so
+the commands here are Unix commands. They also work on macOS, which is Unix-based,
+and on Windows through WSL2, which runs Linux inside Windows. Where a command
+behaves differently on macOS, its page says so.
 
 Each stop is the "In a nutshell" part of the command's page in
 [tools](../tools/README.md). The [catalog](../catalog.md) is the complete list,

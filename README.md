@@ -22,10 +22,14 @@ The agent is the hacker's best friend.
 
 There are two tracks through them: a project that drives the learning (building
 a honeypot and inviting friends to practice on it, not yet written) and the
-[Unix/Linux terminal tour](tour/README.md), a front-to-back read of every
+[Linux terminal tour](tour/README.md), a front-to-back read of every
 command.
 
 The [catalog](catalog.md) lists every command and where it appears.
+
+Linux is the main example. The commands are Unix commands, so they also work on
+macOS, which is Unix-based, and on Windows through WSL2. See the
+[tour](tour/README.md) for the details.
 
 ## Legal
 

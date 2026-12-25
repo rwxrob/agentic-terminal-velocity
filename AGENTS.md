@@ -39,7 +39,7 @@ There are two ways through the same pages:
   isolated virtual machine or network with no real data or reused passwords,
   exposure to invited friends only, a written scope and a notice that activity is
   logged. Never write exploit instructions. Describe what a learner practices.
-- **The Unix/Linux terminal tour** (`tour/`) is a front-to-back read of every
+- **The Linux terminal tour** (`tour/`) is a front-to-back read of every
   command in the catalog, grouped by category, for awareness: what it is for,
   whether it changes anything and where to look. It does not teach every option.
 
