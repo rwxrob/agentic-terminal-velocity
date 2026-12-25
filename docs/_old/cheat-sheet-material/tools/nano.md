@@ -5,6 +5,12 @@ and the available commands are listed at the bottom of the screen. It is often
 the editor a system offers first, so it is the one a person is most likely to
 land in without having chosen it.
 
+## In a nutshell
+
+- **Use it to:** edit text in a simple editor with no modes, with the shortcuts listed at the bottom.
+- **Changes things:** Yes, the files you save.
+- **Differs on macOS and Linux:** Little.
+
 ## What you see in an agent session
 
 - `nano file`, or Git or another program opening it as the default editor

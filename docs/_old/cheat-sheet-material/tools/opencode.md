@@ -1,13 +1,19 @@
 # OpenCode
 
-OpenCode is the AI agent this learning system uses as its example. This page is
-a reference for people: what OpenCode shows while it works, and how it is
-extended. It describes the tool. It does not teach a skill, and skills link here
-for the facts they rely on.
+OpenCode is the AI agent this course uses as its example. This page is a
+reference for people: what OpenCode shows while it works, and how it is
+extended. It is a tool page in the style of a command reference, and the
+cookbook entries in `problems/` point here for the facts they rely on.
 
 It is a summary of the OpenCode V2 documentation (<https://opencode.ai/docs/>),
 which is the source of truth and changes often. Check the documentation before
 relying on a detail, and do not use V1 behavior.
+
+## In a nutshell
+
+- **Use it to:** work with an AI agent in the terminal that can run commands and edit files.
+- **Changes things:** Yes, whatever it is allowed to run or edit. By default most actions are allowed without asking, so the permission rules decide what you are asked about.
+- **Differs on macOS and Linux:** Little. Permissions and the shell it uses are configured per machine.
 
 ## What OpenCode shows while it works
 
@@ -146,10 +152,9 @@ and none overrides the permission system.
 - Running a command the way the agent ran it: `bash -c '<command>'` from the
   transcript, so aliases and rc files do not change the result.
 
-## Candidate skills this implies
+## Problems worth a cookbook entry
 
-These are suggestions, written as job-posting verb phrases per the repo rule.
-None exist yet.
+These are goals a person has with OpenCode. None are written yet.
 
 - Read an AI agent session transcript
 - Review a shell command before approving it
