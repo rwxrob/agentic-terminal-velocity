@@ -6,17 +6,19 @@ These apply to this repo, on top of the global rules.
 
 A course about the terminal's tools. The scope is the operational side of IT:
 Unix-style shell and the standard tools, with an AI agent as a fast user of the
-same tools. Large-scale software engineering is out of scope, and another
-language appears only where a job outgrows a pipeline. There are no roles,
-levels, skills or credentials, and nothing here depends on OCMS.
+same tools. Writing software is in scope when the result behaves like a command
+(arguments and input in, output and an exit status out, usable in a pipeline).
+Large-scale software engineering is out of scope, and another language appears
+only where a job outgrows a pipeline. There are no roles, levels, skills or
+credentials, and nothing here depends on OCMS.
 
 There are three kinds of content, each a directory:
 
-| Directory | Book | Organized by | Question it answers |
+| Directory | Way in | Organized by | Question it answers |
 | --- | --- | --- | --- |
-| `tools/` | Understand a tool | The tool | What is this, what does it do, and what does an agent do with it? |
-| `problems/` | Address a problem | The goal | I want this done, so which tools fit and which should I pick? |
-| `workshop/` | Make a tool | The thing you build | How do I put commands together into a new one? |
+| `tools/` | Reference | The tool | What is this, what does it do, and what does an agent do with it? |
+| `problems/` | Cookbook | The goal | I want this done, so which tools fit and which should I pick? |
+| `workshop/` | Workshop | The thing you build | How do I put commands together into a new one? |
 
 `catalog.md` lists every command and where it appears. A command goes in the
 catalog before any other page mentions it. `docs/_old` holds archived drafts,
