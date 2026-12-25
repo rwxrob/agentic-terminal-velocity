@@ -11,25 +11,17 @@ The agent is the hacker's best friend.
 > [!NOTE]
 > This is being built from scratch. The previously published site, PDF and EPUB have been removed, and the drafts in `docs/_old/` are only source material.
 
-## Three ways in
+## What this is
 
-- [Tools](tools/README.md): understand a tool. What it is, what it does and what
-  an agent does with it.
-- [Problems](problems/README.md): address a problem. Start from what you want
-  done, and find the tools that do it and which to pick.
-- [Workshop](workshop/README.md): make a tool. Put commands together into a new
-  one.
+The pipelines AI agents run, taken apart one stage at a time. Each entry says what
+the whole pipeline does, what every stage does, what flows between the stages,
+whether it changes anything and what to check before you approve it.
 
-There are two tracks through them: a project that drives the learning (building
-a honeypot and inviting friends to practice on it, not yet written) and the
-[Linux terminal tour](tour/README.md), a front-to-back read of every
-command.
+- [Pipelines](pipelines/README.md): the entries.
 
-The [catalog](catalog.md) lists every command and where it appears.
-
-Linux is the main example. The commands are Unix commands, so they also work on
-macOS, which is Unix-based, and on Windows through WSL2. See the
-[tour](tour/README.md) for the details.
+For what each command does and the few options that matter, see the Linux
+commands cheat sheet series (the `linux-commands-cheat-sheet` repo). Each entry
+points to the cheat sheet for every command in its pipeline.
 
 ## Legal
 
