@@ -8,8 +8,9 @@ This repo does one thing: it takes apart the pipelines AI agents run and says
 what each stage does. The essence of the course is moving at terminal velocity
 with agents, and the way to do that is to read what an agent runs.
 
-The call to action is: "Launch your tech learning with agents that teach you the
-Linux terminal." Use it as written wherever the course asks someone to start.
+The call to action is: "Launch your tech learning with AI agents that teach you the
+Linux terminal command line." Use it as written wherever the course asks someone
+to start.
 
 The command-by-command reference is not here. It lives in the Linux commands
 cheat sheet series (the `linux-commands-cheat-sheet` repo), where each command
