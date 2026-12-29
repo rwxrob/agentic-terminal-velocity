@@ -10,6 +10,7 @@ saved here so a later session can pick it up without re-deriving it.
 - [Goal](#goal)
 - [What was verified and when](#what-was-verified-and-when)
 - [The terms gate](#the-terms-gate)
+- [Phase 0: the foundation](#phase-0-the-foundation)
 - [The design](#the-design)
 - [Files to create](#files-to-create)
 - [The narration rules](#the-narration-rules)
@@ -111,6 +112,49 @@ whether the Claude Agent route is allowed.
 two alternatives ready: an Anthropic API key (allowed, billed per token), and the
 free path below.
 
+## Phase 0: the foundation
+
+Before any of the rest, a learner needs a working terminal and a Unix-style system
+underneath it, because the whole course runs on Unix commands. This comes first.
+
+| Layer | macOS | Windows | Linux |
+| --- | --- | --- | --- |
+| Unix underneath | macOS is Unix-based, so nothing to install | WSL2 with Ubuntu, so the commands run in a real Linux | The distribution itself |
+| Terminal app | The built-in Terminal, or one of the terminals OpenCode suggests (Ghostty, WezTerm, Alacritty, Kitty) | Windows Terminal, opened on the WSL distribution | The distribution's terminal |
+| Shell | zsh, the macOS default (Claude Code supports Bash and Zsh) | Bash inside WSL | Bash |
+| Package manager | Homebrew (optional) | `apt` inside WSL | `apt`, `dnf` or the distribution's own |
+| Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash`, or `brew install --cask claude-code` | The Linux installer, run **inside WSL**, not from PowerShell or CMD | `curl -fsSL https://claude.ai/install.sh \| bash` |
+| OpenCode | `curl -fsSL https://opencode.ai/v2/install \| bash`, or `brew install anomalyco/tap/opencode-v2` | The same, inside WSL | The same |
+
+The install commands and requirements come from the two tools' own pages [S13],
+[S14].
+
+- **Requirements stated by Claude Code:** macOS 13.0 or later, Windows 10 1809 or
+  later, Ubuntu 20.04 or later, Debian 10 or later or Alpine 3.19 or later; 4 GB of
+  RAM or more; an x64 or ARM64 processor; an internet connection; a supported
+  country. Claude Code needs a Pro, Max, Ultra, Team, Enterprise or Console
+  account, and the free claude.ai plan does not include it. [S13]
+- **Why WSL2 on Windows and not a native install.** Claude Code also installs
+  natively on Windows from PowerShell, but the course's commands are Unix
+  commands, and OpenCode's Claude Agent needs Claude Code on the same machine as
+  OpenCode's server. Keeping both inside one Linux environment avoids a mismatch.
+  Whether OpenCode runs well natively on Windows was not checked.
+- **Checks after installing:** `claude --version`, `claude doctor` (read-only
+  diagnostics), `opencode --version`, then `claude auth login`, then `/connect` in
+  OpenCode and choose Claude Agent. [S2], [S13]
+- **A lesson hiding in the install.** Both installers are `curl ... | bash`: a
+  script is downloaded from the internet and run. Reading what it does before
+  running it is the course's central skill, so deconstructing that pipeline,
+  including what `-fsSL` means (to be checked against curl's manual page), is a
+  natural first entry for `pipelines/`.
+- **Not verified here:** the steps to install WSL2 and Ubuntu (confirm in
+  Microsoft's WSL documentation), installing Homebrew, whether Windows Terminal is
+  present by default on each Windows version, and whether `git` is available on a
+  fresh macOS.
+
+The same foundation serves the free path: a learner with no money still needs the
+terminal and the Unix layer, and then uses OpenCode with a free or local model.
+
 ## The design
 
 A learning mode with one set of narration rules, delivered in layers, so each
@@ -155,6 +199,7 @@ In this repo, under `learning-mode/`:
 | `opencode/opencode.jsonc` | Provider, `default_agent` and MCP entries, as a snippet to merge |
 | `opencode/cli.json` | Display settings, as a snippet to merge |
 | `README.md` | Install, switching on and off, cost, and troubleshooting |
+| `setup/` | One guide each for macOS, Windows with WSL2 and Linux: the terminal, the Unix layer, and installing Claude Code and OpenCode (phase 0) |
 | `plugin/` | Only if phase 2 happens |
 
 Install rule: copy into a project's `.opencode/` for testing. Do not overwrite a
@@ -259,6 +304,8 @@ export default Plugin.define({
 
 ## Phases
 
+0. **Phase 0, the foundation.** A terminal and a Unix layer, then Claude Code and
+   OpenCode installed and checked, on each system. See Phase 0.
 1. **Decide the gate.** Ask Anthropic about the Claude Agent route. Choose the
    fallbacks.
 2. **Phase 1, no code.** Items 1 to 8, in a throwaway project folder with a local
@@ -353,3 +400,8 @@ Checked 2026-12-29 unless noted.
     <https://digialps.com/opencode-claude-subscription-what-anthropic-terms-say/>
   - AppMorphy, "Can other apps use your Claude or ChatGPT subscription?"
     (2026-12-03). <https://www.appmorphy.com/blog/use-claude-subscription-in-other-apps>
+- [S13] Claude Code Docs, Advanced setup: system requirements, installation on
+  macOS, Linux, WSL and Windows, and verifying and authenticating.
+  <https://code.claude.com/docs/en/setup>
+- [S14] OpenCode, home and introduction (install commands and suggested
+  terminals). <https://opencode.ai/> and <https://opencode.ai/docs/>
