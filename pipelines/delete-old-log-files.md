@@ -18,8 +18,8 @@ than 30 days ago, and deletes each one without asking.
 
 | # | Command | What it does | Takes in | Passes on | Changes things? | Reference |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `find logs -name '*.log' -mtime +30 -print0` | Walks `logs` and everything under it. Keeps names that match `*.log` and files last modified more than 30 days ago. `-print0` ends each name with a null byte instead of a newline. | The files on disk | A list of file names, each ending in a null byte | No, it only reads | cheat sheet: `find` |
-| 2 | `xargs -0 rm -f` | Reads the names, splits them on null bytes (`-0`) and runs `rm -f` with them as arguments. | Standard input from stage 1 | Nothing | **Yes. It deletes the files.** `-f` never asks, and ignores files that do not exist. | cheat sheet: `xargs`, `rm` |
+| 1 | `find logs -name '*.log' -mtime +30 -print0` | Walks `logs` and everything under it. Keeps names that match `*.log` and files last modified more than 30 days ago. `-print0` ends each name with a null byte instead of a newline. | The files on disk | A list of file names, each ending in a null byte | No, it only reads | field guide: `find` |
+| 2 | `xargs -0 rm -f` | Reads the names, splits them on null bytes (`-0`) and runs `rm -f` with them as arguments. | Standard input from stage 1 | Nothing | **Yes. It deletes the files.** `-f` never asks, and ignores files that do not exist. | field guide: [`xargs`](https://github.com/rwxrob/linux-command-line-field-guide#xargs), `rm` |
 
 ## Why `-print0` and `-0`
 

@@ -17,8 +17,8 @@ matching lines it found.
 
 | # | Command | What it does | Takes in | Passes on | Changes things? | Reference |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `grep -rn 'TODO' src --include='*.go'` | Searches `src` and everything under it, only in files named `*.go`, for lines containing `TODO`. `-r` recurses, `-n` adds the file name and line number. | The files on disk | One line per match, as `file:line:text` | No, it only reads | cheat sheet: `grep` |
-| 2 | `wc -l` | Counts the lines it receives. | Standard input from stage 1 | One number | No | cheat sheet: `wc` |
+| 1 | `grep -rn 'TODO' src --include='*.go'` | Searches `src` and everything under it, only in files named `*.go`, for lines containing `TODO`. `-r` recurses, `-n` adds the file name and line number. | The files on disk | One line per match, as `file:line:text` | No, it only reads | field guide: `grep` |
+| 2 | `wc -l` | Counts the lines it receives. | Standard input from stage 1 | One number | No | field guide: `wc` |
 
 The `|` joins the stages: the output of stage 1 becomes the input of stage 2.
 

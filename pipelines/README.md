@@ -3,9 +3,9 @@
 Real pipelines of the kind AI agents run, taken apart one stage at a time. Each
 entry says what the whole pipeline does, what every stage does and what flows
 between the stages, whether it changes anything, and what to check before you
-approve it. The command-by-command reference lives in the Linux commands cheat
-sheet series. An entry points to the reference for each command instead of
-repeating it.
+approve it. The command-by-command reference lives in the
+[Linux Command Line Field Guide](https://github.com/rwxrob/linux-command-line-field-guide).
+An entry points to the field guide for each command instead of repeating it.
 
 ## How to read an entry
 
