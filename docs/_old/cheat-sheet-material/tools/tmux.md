@@ -5,6 +5,12 @@ single window, keeps them running when you close or lose the window, and lets
 you reconnect to them later. It runs on macOS and Linux, and on Windows through
 WSL2.
 
+## In a nutshell
+
+- **Use it to:** keep terminal sessions running, and split a window into several panes.
+- **Changes things:** It manages terminals. What matters is what runs inside them.
+- **Differs on macOS and Linux:** Works the same on both. On Windows it needs WSL2.
+
 ## What you see in an agent session
 
 - An agent session or a long-running command inside a `tmux` pane, left running

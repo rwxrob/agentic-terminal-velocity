@@ -5,6 +5,12 @@ editor like it, to read and change what an agent produced, and because many
 programs open the editor named in `$EDITOR` or `$VISUAL` (Git does for commit
 messages, and OpenCode does for `/editor`).
 
+## In a nutshell
+
+- **Use it to:** edit text with a modal editor, where keys are commands until you enter Insert mode.
+- **Changes things:** Yes, the files you save.
+- **Differs on macOS and Linux:** Little. `:q!` quits without saving.
+
 ## What you see in an agent session
 
 - A command that opens Vim, such as `vim file`, or Git opening it for a commit

@@ -7,6 +7,12 @@ OpenCode also has its own `grep` tool that searches file contents. It is a
 separate tool from the `grep` command, with its own permission action. A shell
 command that starts with `grep` runs the system program.
 
+## In a nutshell
+
+- **Use it to:** print the lines that match a pattern.
+- **Changes things:** No, it only reads.
+- **Differs on macOS and Linux:** Linux usually has GNU grep, which supports `-P`. macOS has BSD grep, which does not.
+
 ## What you see in an agent session
 
 - `grep -rn 'pattern' path` to search files under a directory, with line numbers

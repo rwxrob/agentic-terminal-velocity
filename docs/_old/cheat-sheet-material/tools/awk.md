@@ -4,6 +4,12 @@
 split into fields. Agents use it to pull columns out of output and to do simple
 counting and totals.
 
+## In a nutshell
+
+- **Use it to:** split each line into fields and act on them, such as pulling out a column or adding up numbers.
+- **Changes things:** Not unless the program writes files or runs commands.
+- **Differs on macOS and Linux:** The macOS `awk` lacks the GNU extensions found in `gawk`.
+
 ## What you see in an agent session
 
 - `awk '{print $1}'` to print the first field of every line

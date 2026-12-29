@@ -2,7 +2,13 @@
 
 Bash is a Unix shell: the program that reads the commands you type (or an agent
 sends) and runs them. Almost every command line in an agent transcript is Bash
-syntax, so reading Bash is the base skill for reading everything else.
+syntax, so reading Bash is the base for reading everything else.
+
+## In a nutshell
+
+- **Use it to:** read and run commands, join them with pipes and redirects, and script them.
+- **Changes things:** Whatever the commands it runs do.
+- **Differs on macOS and Linux:** macOS ships Bash 3.2 and uses Zsh by default. Linux usually has a current Bash.
 
 ## What you see in an agent session
 
