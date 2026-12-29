@@ -358,6 +358,9 @@ quota and sends prompts to Anthropic, so confirm each run with the owner first.
 3. Who runs the live tests, and are they allowed to use the Pro quota?
 4. Does this live in `learning-mode/` of this repo, or in its own repo?
 5. What is the answer from Anthropic about the Claude Agent route?
+6. Which terminal app does the course recommend on each system: the built-in one or
+   a modern one such as Ghostty or WezTerm?
+7. Is WSL2 the only Windows path the course supports?
 
 ## Why this is core to the course
 
