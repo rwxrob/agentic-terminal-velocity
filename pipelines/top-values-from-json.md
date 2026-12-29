@@ -18,11 +18,11 @@ names ranked by how many times each appears, most common first, up to ten.
 
 | # | Command | What it does | Takes in | Passes on | Changes things? | Reference |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `jq -r '.items[] \| select(.active) \| .name' data.json` | Reads the file. Takes each element of `items`, keeps those where `active` is true and outputs its `name`. `-r` prints raw text without quotes. The `\|` inside the quotes are `jq`'s own pipes. | `data.json` | One name per line | No, it only reads | cheat sheet: `jq` |
-| 2 | `sort` | Puts the lines in alphabetical order, so equal names sit next to each other. | Standard input | The same lines, sorted | No | cheat sheet: `sort` |
-| 3 | `uniq -c` | Collapses runs of equal lines into one and puts a count in front. It only sees neighbors, which is why `sort` came first. | Sorted lines | `count name` lines | No | cheat sheet: `uniq` |
-| 4 | `sort -rn` | Sorts by the leading number (`-n`), largest first (`-r`). | `count name` lines | The same lines, ranked | No | cheat sheet: `sort` |
-| 5 | `head` | Keeps the first 10 lines. | Ranked lines | At most 10 lines | No | cheat sheet: `head` |
+| 1 | `jq -r '.items[] \| select(.active) \| .name' data.json` | Reads the file. Takes each element of `items`, keeps those where `active` is true and outputs its `name`. `-r` prints raw text without quotes. The `\|` inside the quotes are `jq`'s own pipes. | `data.json` | One name per line | No, it only reads | field guide: `jq` |
+| 2 | `sort` | Puts the lines in alphabetical order, so equal names sit next to each other. | Standard input | The same lines, sorted | No | field guide: `sort` |
+| 3 | `uniq -c` | Collapses runs of equal lines into one and puts a count in front. It only sees neighbors, which is why `sort` came first. | Sorted lines | `count name` lines | No | field guide: `uniq` |
+| 4 | `sort -rn` | Sorts by the leading number (`-n`), largest first (`-r`). | `count name` lines | The same lines, ranked | No | field guide: `sort` |
+| 5 | `head` | Keeps the first 10 lines. | Ranked lines | At most 10 lines | No | field guide: `head` |
 
 ## Trace
 

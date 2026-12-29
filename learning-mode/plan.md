@@ -229,8 +229,9 @@ layer can be tested alone:
    or edit) and `/quiz` (retrieval questions about it).
 6. **A skill:** `learn-mode`, loaded with `@learn-mode`, for deep dives and
    deconstructing a pipeline.
-7. **The cheat sheet MCP**, when it exists, so explanations come from the cards
-   first and anything else is labeled supplemental.
+7. **The field guide**, as a progressive web app or an MCP the agent can query,
+   so explanations come from its entries first and anything else is labeled
+   supplemental.
 8. **Display settings** in `cli.json` so each tool call is visible.
 9. **A plugin, only if needed.** A `context` hook adding the narration rules to
    every request would reach subagents and any agent, which an agent file alone
@@ -240,7 +241,7 @@ The free path: the same files with a free OpenCode model, or a local model throu
 Ollama (OpenCode lists models from a local Ollama server at `127.0.0.1:11434`
 without an account). Free or small models follow long rules less reliably and can
 explain a command wrongly, which is worse than no explanation for a beginner, so
-grounding in the cheat sheet cards matters more there.
+grounding in the field guide entries matters more there.
 
 ## Files to create
 
@@ -274,7 +275,7 @@ Outline for `narration.md`:
 - **Edits:** show what changed and why, in a few lines.
 - **Danger:** mark anything that deletes or changes things outside the project,
   and offer a preview version first.
-- **Sources:** use the cheat sheet card for a command when the MCP is available and
+- **Sources:** use the field guide entry for a command when it can be queried and
   say so. Label anything from elsewhere as supplemental.
 - **End:** one line on what the learner just learned.
 - **Where:** all of this goes in the visible reply, not in hidden reasoning,

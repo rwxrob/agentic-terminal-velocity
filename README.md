@@ -21,9 +21,14 @@ whether it changes anything and what to check before you approve it.
 
 - [Pipelines](pipelines/README.md): the entries.
 
-For what each command does and the few options that matter, see the Linux
-commands cheat sheet series (the `linux-commands-cheat-sheet` repo). Each entry
-points to the cheat sheet for every command in its pipeline.
+For what each command does and the few options that matter, see the
+[Linux Command Line Field Guide](https://github.com/rwxrob/linux-command-line-field-guide),
+which is also a Linux command line cheat sheet. Each entry points to the field
+guide for every command in its pipeline.
+
+This is the **Agentic Terminal Velocity Boost** series. It is separate from the
+field guide, which builds the command reference live, and from the live Capture
+the Flag streams.
 
 ## Legal
 
