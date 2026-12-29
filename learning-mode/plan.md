@@ -121,8 +121,8 @@ underneath it, because the whole course runs on Unix commands. This comes first.
 | --- | --- | --- | --- |
 | Unix underneath | macOS is Unix-based, so nothing to install | WSL2 with Ubuntu, so the commands run in a real Linux | The distribution itself |
 | Terminal app | The built-in Terminal, or one of the terminals OpenCode suggests (Ghostty, WezTerm, Alacritty, Kitty) | Windows Terminal, opened on the WSL distribution | The distribution's terminal |
-| Shell | zsh, the macOS default (Claude Code supports Bash and Zsh) | Bash inside WSL | Bash |
-| Package manager | Homebrew (optional) | `apt` inside WSL | `apt`, `dnf` or the distribution's own |
+| Shell | **Bash from Homebrew, always.** macOS ships Bash 3.2, and zsh is its default | Bash inside WSL | Bash |
+| Package manager | **Homebrew, required** | **Homebrew, required**, inside WSL 2 (`apt` only installs its prerequisites) | **Homebrew, required** (the distribution's package manager installs its prerequisites) |
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash`, or `brew install --cask claude-code` | The Linux installer, run **inside WSL**, not from PowerShell or CMD | `curl -fsSL https://claude.ai/install.sh \| bash` |
 | OpenCode | `curl -fsSL https://opencode.ai/v2/install \| bash`, or `brew install anomalyco/tap/opencode-v2` | The same, inside WSL | The same |
 
@@ -148,9 +148,65 @@ The install commands and requirements come from the two tools' own pages [S13],
   including what `-fsSL` means (to be checked against curl's manual page), is a
   natural first entry for `pipelines/`.
 - **Not verified here:** the steps to install WSL2 and Ubuntu (confirm in
-  Microsoft's WSL documentation), installing Homebrew, whether Windows Terminal is
-  present by default on each Windows version, and whether `git` is available on a
-  fresh macOS.
+  Microsoft's WSL documentation), running the Homebrew installer end to end on
+  each system, whether Windows Terminal is present by default on each Windows
+  version, and whether `git` is available on a fresh macOS.
+
+### Homebrew everywhere
+
+Homebrew is required on every system, so the install commands and the tools are the
+same on a Mac, in WSL 2 and on Linux. Homebrew's own pages say it installs on macOS,
+Linux and WSL, and that the install script explains what it will do and pauses
+before doing it. [S15]
+
+- **Linux and WSL 2 prerequisites** (from Homebrew's Linux page) are a C compiler and
+  the standard development tools. On Debian or Ubuntu, that is
+  `sudo apt-get install build-essential procps curl file git`. Fedora, CentOS
+  Stream or RHEL and Arch have their own lists on that page. [S17]
+- **WSL 1 is not enough.** Homebrew lists WSL 1 as a Tier 3 platform with known
+  problems and recommends WSL 2. [S17]
+- **The prefix differs.** `/opt/homebrew` on Apple Silicon macOS and
+  `/home/linuxbrew/.linuxbrew` on Linux. `brew --prefix` prints the right one on any
+  system. [S15]
+- **Not verified:** that the OpenCode tap command and the Claude Code cask work on
+  Linux and WSL (the Claude Code cask is a macOS thing, so Linux and WSL use its
+  `curl` installer).
+
+### Bash on macOS, always
+
+On a Mac the course always installs a current Bash, so the scripts and commands
+behave the same as on Linux. Apple ships Bash 3.2, which lacks features the course
+relies on (associative arrays and `mapfile`, for example), and its default shell is
+zsh. The steps follow the author's earlier draft in
+`docs/_old/set-up-a-terminal/update-bash-on-macos.md`, with one fix. [S16]
+
+1. **Install Homebrew** with the command on its home page, run in the macOS
+   Terminal: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`.
+   The page says the script explains what it will do and pauses before doing it.
+   Check with `brew --version`. On Apple Silicon the prefix is `/opt/homebrew`. [S15]
+2. **Install Bash:** `brew install bash`.
+3. **Tell the system the shell exists** by adding it to `/etc/shells`:
+   `echo "$(brew --prefix)/bin/bash" | sudo tee -a /etc/shells`.
+   **The fix:** the earlier draft used `sudo echo "..." >> /etc/shells`. That fails
+   with a permission error, because the `>>` is done by the user's own shell and
+   not by `sudo`. `tee` run under `sudo` does the write.
+4. **Make it the login shell:** `chsh -s "$(brew --prefix)/bin/bash"`, then open a
+   new terminal window.
+5. **Check:** `bash --version` should print 5.x, and `echo "$BASH_VERSION"` shows
+   the version in use.
+6. **Check scripts too.** A script that starts with `#!/usr/bin/env bash` runs
+   whichever `bash` comes first on the `PATH`. `command -v bash` should print the
+   Homebrew path. If it prints `/bin/bash`, put Homebrew's `bin` directory earlier
+   on the `PATH`.
+
+These steps were not run here, because this machine is Linux, so confirm them on a
+Mac before they go into a guide. On Linux and in WSL the Bash from the system
+package manager is normally already current, and the guide should check with
+`bash --version`.
+
+Both Homebrew and Claude Code install by piping a downloaded script to a shell, in
+two shapes (`... | bash` and `bash -c "$(curl ...)"`). Each is a candidate entry
+for `pipelines/` on trusting what you run.
 
 The same foundation serves the free path: a learner with no money still needs the
 terminal and the Unix layer, and then uses OpenCode with a free or local model.
@@ -408,3 +464,9 @@ Checked 2026-12-29 unless noted.
   <https://code.claude.com/docs/en/setup>
 - [S14] OpenCode, home and introduction (install commands and suggested
   terminals). <https://opencode.ai/> and <https://opencode.ai/docs/>
+- [S15] Homebrew, install command and prefixes. <https://brew.sh/> and
+  <https://docs.brew.sh/Installation>
+- [S16] The author's earlier draft, "Update bash on Mac", in this repo at
+  `docs/_old/set-up-a-terminal/update-bash-on-macos.md`.
+- [S17] Homebrew, Homebrew on Linux (requirements and WSL support).
+  <https://docs.brew.sh/Homebrew-on-Linux>
