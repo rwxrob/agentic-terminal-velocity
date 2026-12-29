@@ -9,8 +9,9 @@ what each stage does. The essence of the course is moving at terminal velocity
 with agents, and the way to do that is to read what an agent runs.
 
 The call to action is: "Boost your tech learning with AI agents that teach you the
-Linux terminal command line while you are using it to do cool stuff." Use it as
-written wherever the course asks someone to start.
+Linux terminal command line, the core tech underneath what you are using to do
+cool, employable stuff." Use it as written wherever the course asks someone to
+start.
 
 The plan for a learning mode (OpenCode over a Claude Pro login, narrating every
 command, edit and read for a learner) is saved in `learning-mode/plan.md`. Read it
