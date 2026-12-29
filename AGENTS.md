@@ -12,6 +12,10 @@ The call to action is: "Launch your tech learning with AI agents that teach you 
 Linux terminal command line while you are using it to do cool stuff." Use it as
 written wherever the course asks someone to start.
 
+The plan for a learning mode (OpenCode over a Claude Pro login, narrating every
+command, edit and read for a learner) is saved in `learning-mode/plan.md`. Read it
+before building any part of that mode.
+
 The command-by-command reference is not here. It lives in the Linux commands
 cheat sheet series (the `linux-commands-cheat-sheet` repo), where each command
 and the few options that matter is one card. An entry here refers to the card for
