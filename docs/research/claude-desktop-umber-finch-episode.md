@@ -1,6 +1,6 @@
-# The Claude Desktop "Umber Finch" episode
-
 <!-- rumdl-disable MD063 -->
+
+# The Claude Desktop "Umber Finch" episode
 
 A summary of the December 2026 episode in which Anthropic ran an undisclosed
 device check inside Claude Desktop, and of the second disclosure that followed. It
