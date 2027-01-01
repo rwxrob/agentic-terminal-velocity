@@ -17,6 +17,7 @@ saved here so a later session can pick it up without re-deriving it.
 - [Configuration sketches](#configuration-sketches)
 - [Phases](#phases)
 - [Tests](#tests)
+- [Privacy](#privacy)
 - [Risks and limits](#risks-and-limits)
 - [Open decisions](#open-decisions)
 - [Why this is core to the course](#why-this-is-core-to-the-course)
@@ -392,6 +393,44 @@ quota and sends prompts to Anthropic, so confirm each run with the owner first.
    accuracy of the explanations, not only style.
 8. Check that nothing was written to the global configuration.
 
+## Privacy
+
+Learning mode sends prompts, commands and code to a model provider, so the plan
+needs a privacy section. What follows is from Anthropic's own pages and the
+coverage of a December 2026 episode, summarized in
+`docs/research/claude-desktop-umber-finch-episode.md`. Anthropic's statements are one
+party's claims.
+
+- **The Pro login is a consumer account.** Anthropic's Claude Code data page says
+  consumer users (Free, Pro, Max and Ultra) can choose whether their data is used to
+  improve future models, and that this includes Claude Code use from those accounts.
+  Team, Enterprise and API use is commercial and is not used for training by
+  default. [S18]
+- **Since December 10, 2026** the privacy policy says that, even with training
+  turned off, a flagged conversation or a flagged *account* can still be used for
+  safety improvement, and that automated systems, including AI models, may review
+  activity across conversations and account. Voice dictation audio is deleted by
+  default. [S19]
+- **What the December episode touched.** A hidden device check ran in Claude Desktop
+  from December 15 to 27, and chat, project and artifact titles were sent to a
+  fraud vendor from June 2024 to December 2026. By Anthropic's statements, neither
+  involved **Claude Code in the terminal**, which is the surface this plan relies
+  on. This is Anthropic's statement, not an independent check. [S20], [S21]
+- **Titles can quote prompts**, so secrets do not belong in any prompt on any
+  surface. OpenCode already asks before reading `.env` files by default, and the
+  `learn` agent should not loosen that. [S6], [S21]
+- **What the course should tell a learner:** check the model-improvement setting in
+  the account before starting, keep personal and work accounts apart, use a practice
+  folder with no real secrets, and update the apps. The free and local-model path
+  keeps prompts off Anthropic's service, at the cost of weaker explanations.
+- **What to do in the build:** say this in the `setup/` guides, and have
+  `narration.md` tell the agent to warn a learner before it reads a file that looks
+  like it holds credentials.
+- **Open:** whether Anthropic's data terms apply in the same way to a Pro login that
+  is used through OpenCode's Claude Agent provider. OpenCode's page says Claude Code
+  makes the calls, which suggests they do, but that was not checked against
+  Anthropic's terms. This belongs in the question for Anthropic.
+
 ## Risks and limits
 
 - **Terms.** See the terms gate. The learner's account is what is at risk.
@@ -471,3 +510,13 @@ Checked 2026-12-29 unless noted.
   `docs/_old/set-up-a-terminal/update-bash-on-macos.md`.
 - [S17] Homebrew, Homebrew on Linux (requirements and WSL support).
   <https://docs.brew.sh/Homebrew-on-Linux>
+- [S18] Claude Code Docs, Data usage (consumer and commercial training policy).
+  <https://code.claude.com/docs/en/data-usage>
+- [S19] Anthropic Privacy Center, Updates to our Privacy Policy (effective December
+  10, 2026).
+  <https://privacy.claude.com/en/articles/10301952-updates-to-our-privacy-policy>
+- [S20] Anthropic Help Center, Removing a fraud prevention test from Claude.
+  <https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude>
+- [S21] Anthropic Help Center, Chat titles and location data erroneously shared with
+  our fraud prevention provider.
+  <https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-providers>
